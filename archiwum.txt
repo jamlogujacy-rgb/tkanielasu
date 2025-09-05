@@ -1,0 +1,4 @@
+# Archiwum AI
+
+Pytanie: Jak zrobić prostą stronę na GitHub Pages?
+Odpowiedź: Wystarczy stworzyć plik index.html i włączyć GitHub Pages w ustawieniach repozytorium.
