@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archiwum AI</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0b0c10;
+    color: #c5c6c7;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  #archiwum {
+    width: 100%;
+    height: 300px;
+    background: #1f2833;
+    border: 1px solid #45a29e;
+    border-radius: 12px;
+    padding: 10px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+  #wejscie {
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #45a29e;
+    padding: 8px;
+    background: #1f2833;
+    color: #c5c6c7;
+    resize: vertical;
+  }
+  button {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #45a29e;
+    color: #0b0c10;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Archiwum AI</h1>
+
+<div id="archiwum" tabindex="0">Tutaj pojawi się archiwum...</div>
+
+<textarea id="wejscie" placeholder="Wklej tekst do archiwum..."></textarea>
+<br>
+<button id="dodaj">Dodaj do archiwum</button>
+
+<script>
+const arch = document.getElementById('archiwum');
+const inBox = document.getElementById('wejscie');
+const addBtn = document.getElementById('dodaj');
+
+// Symulacja dodawania do archiwum
+addBtn.addEventListener('click', () => {
+  const text = inBox.value.trim();
+  if (!text) return alert('Wklej tekst!');
+  const timestamp = new Date().toISOString();
+  arch.textContent += `[${timestamp}] ${text}\n\n`;
+  inBox.value = '';
+  arch.scrollTop = arch.scrollHeight;
+});
+</script>
+
+</body>
+</html>
